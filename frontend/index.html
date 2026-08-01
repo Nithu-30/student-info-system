@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Information System</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 40px; background: #f4f6f8; }
+  h1 { color: #2c3e50; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+  th { background: #2c3e50; color: #fff; }
+  #meta { color: #666; font-size: 0.9em; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+  <h1>Student Information System</h1>
+  <div id="meta">Loading...</div>
+  <table id="table">
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Course</th><th>Year</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    fetch('/api/students')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('meta').innerText = 'Response served by backend pod: ' + data.served_by;
+        const rows = document.getElementById('rows');
+        data.students.forEach(s => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${s.id}</td><td>${s.name}</td><td>${s.course}</td><td>${s.year}</td>`;
+          rows.appendChild(tr);
+        });
+      })
+      .catch(err => {
+        document.getElementById('meta').innerText = 'Error reaching backend: ' + err;
+      });
+  </script>
+</body>
+</html>
